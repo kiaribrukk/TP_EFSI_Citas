@@ -8,7 +8,7 @@ import Titulo from "./components/Titulo"
 
 function App() {
 
-  const [citas] = useState([
+  const [citas, setCitas] = useState([
     {
       mascota: "Nina",
       propietario: "Martin",
@@ -18,6 +18,15 @@ function App() {
     }
   ])
 
+  const agregarCita = (cita) => {
+    setCitas([...citas, cita])
+  }
+
+  const eliminarCita = (index) => {
+    const nuevas = citas.filter((_, i) => i !== index)
+    setCitas(nuevas)
+  }
+
   return (
     <>
       <Header />
@@ -25,12 +34,12 @@ function App() {
       <Contenedor>
         <Columna>
           <Titulo texto="Crear mi Cita" />
-          <Formulario />
+          <Formulario agregarCita={agregarCita} />
         </Columna>
 
         <Columna>
           <Titulo texto="Administra tus citas" />
-          <ListaCitas citas={citas} />
+          <ListaCitas citas={citas} eliminarCita={eliminarCita} />
         </Columna>
       </Contenedor>
     </>

@@ -1,6 +1,7 @@
 import "../styles/Cita.css"
 
-function Cita({ cita }) {
+function Cita({ cita, index, eliminarCita }) {
+
   return (
     <div className="cita">
       <p>Mascota: <span>{cita.mascota}</span></p>
@@ -9,7 +10,10 @@ function Cita({ cita }) {
       <p>Hora: <span>{cita.hora}</span></p>
       <p>Sintomas: <span>{cita.sintomas}</span></p>
 
-      <button className="button eliminar u-full-width">
+      <button
+        className="eliminar"
+        onClick={() => eliminarCita(index)}
+      >
         Eliminar ×
       </button>
     </div>

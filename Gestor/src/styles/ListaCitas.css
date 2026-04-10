@@ -1,3 +1,5 @@
 .lista-citas {
-  margin-top: 20px;
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
 }
