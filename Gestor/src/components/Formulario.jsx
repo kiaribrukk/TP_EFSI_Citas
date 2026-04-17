@@ -1,6 +1,7 @@
 import { useState } from "react"
+import "../styles/Formulario.css"
 
-function Formulario({ agregarCita }) {
+function Formulario({ setCitas }) {
 
   const [cita, setCita] = useState({
     mascota: "",
@@ -20,7 +21,6 @@ function Formulario({ agregarCita }) {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    // validación simple
     if (
       !cita.mascota ||
       !cita.propietario ||
@@ -29,9 +29,8 @@ function Formulario({ agregarCita }) {
       !cita.sintomas
     ) return
 
-    agregarCita(cita)
+    setCitas(prev => [...prev, cita])
 
-    // reset
     setCita({
       mascota: "",
       propietario: "",
@@ -43,54 +42,22 @@ function Formulario({ agregarCita }) {
 
   return (
     <form onSubmit={handleSubmit}>
-
       <label>Nombre Mascota</label>
-      <input
-        type="text"
-        name="mascota"
-        className="u-full-width"
-        placeholder="Nombre Mascota"
-        value={cita.mascota}
-        onChange={handleChange}
-      />
+      <input type="text" name="mascota" onChange={handleChange} value={cita.mascota} />
 
       <label>Nombre Dueño</label>
-      <input
-        type="text"
-        name="propietario"
-        className="u-full-width"
-        placeholder="Nombre dueño de la mascota"
-        value={cita.propietario}
-        onChange={handleChange}
-      />
+      <input type="text" name="propietario" onChange={handleChange} value={cita.propietario} />
 
       <label>Fecha</label>
-      <input
-        type="date"
-        name="fecha"
-        className="u-full-width"
-        value={cita.fecha}
-        onChange={handleChange}
-      />
+      <input type="date" name="fecha" onChange={handleChange} value={cita.fecha} />
 
       <label>Hora</label>
-      <input
-        type="time"
-        name="hora"
-        className="u-full-width"
-        value={cita.hora}
-        onChange={handleChange}
-      />
+      <input type="time" name="hora" onChange={handleChange} value={cita.hora} />
 
       <label>Sintomas</label>
-      <textarea
-        name="sintomas"
-        className="u-full-width"
-        value={cita.sintomas}
-        onChange={handleChange}
-      ></textarea>
+      <textarea name="sintomas" onChange={handleChange} value={cita.sintomas}></textarea>
 
-      <button type="submit" className="u-full-width button-primary">
+      <button type="submit" className="button-primary">
         Agregar Cita
       </button>
     </form>

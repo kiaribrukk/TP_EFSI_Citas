@@ -10,10 +10,7 @@ function Cita({ cita, index, eliminarCita }) {
       <p>Hora: <span>{cita.hora}</span></p>
       <p>Sintomas: <span>{cita.sintomas}</span></p>
 
-      <button
-        className="eliminar"
-        onClick={() => eliminarCita(index)}
-      >
+      <button className="eliminar" onClick={() => eliminarCita(index)}>
         Eliminar ×
       </button>
     </div>

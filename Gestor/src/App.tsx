@@ -16,24 +16,7 @@ export interface CitaType {
 
 function App() {
 
-  const [citas, setCitas] = useState<CitaType[]>([
-    {
-      mascota: "Nina",
-      propietario: "Martin",
-      fecha: "2021-08-05",
-      hora: "08:20",
-      sintomas: "Le duele la pierna"
-    }
-  ])
-
-  const agregarCita = (cita: CitaType) => {
-    setCitas([...citas, cita])
-  }
-
-  const eliminarCita = (index: number) => {
-    const nuevas = citas.filter((_, i) => i !== index)
-    setCitas(nuevas)
-  }
+  const [citas, setCitas] = useState<CitaType[]>([])
 
   return (
     <>
@@ -42,12 +25,12 @@ function App() {
       <Contenedor>
         <Columna>
           <Titulo texto="Crear mi Cita" />
-          <Formulario agregarCita={agregarCita} />
+          <Formulario setCitas={setCitas} />
         </Columna>
 
         <Columna>
           <Titulo texto="Administra tus citas" />
-          <ListaCitas citas={citas} eliminarCita={eliminarCita} />
+          <ListaCitas citas={citas} setCitas={setCitas} />
         </Columna>
       </Contenedor>
     </>
